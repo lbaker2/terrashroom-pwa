@@ -103,6 +103,9 @@ export class TerrashroomClient {
 
   // Create an EventSource connection for real-time updates
   createEventSource(): EventSource {
+    if (import.meta.env.DEV) {
+      return new EventSource("/events");
+    }
     const url = `${this.baseUrl}/events`;
 
     // ESPHome EventSource doesn't support Authorization header

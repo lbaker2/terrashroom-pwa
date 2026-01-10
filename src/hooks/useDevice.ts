@@ -27,7 +27,7 @@ export function useDevice() {
 
   // Client is derived from IP and credentials
   const client = useMemo(() => {
-    const baseUrl = `http://${storedConfig.ip}`;
+    const baseUrl = import.meta.env.DEV ? "/api" : `http://${storedConfig.ip}`;
     const auth = credentials || undefined;
     return new TerrashroomClient(baseUrl, auth);
   }, [storedConfig.ip, credentials]);
