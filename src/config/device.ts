@@ -1,0 +1,5 @@
+export const DEVICE_CONFIG = {
+  DEFAULT_IP: "192.168.4.50",
+  POLL_INTERVAL: 2000,
+  CONNECTION_TIMEOUT: 5000,
+} as const;
